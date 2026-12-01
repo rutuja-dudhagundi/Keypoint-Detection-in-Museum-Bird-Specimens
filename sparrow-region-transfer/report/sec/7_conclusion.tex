@@ -1,0 +1,27 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The labelled set is small (94 photographs with landmarks, \res[53] with belly masks) and covers one species in a single ventral view, so the detector may not transfer to other species, views or institutions without more labels.
+A similarity transform moves, rotates and scales the region but cannot follow how differently skins are stretched or how the wings are folded; the gap between the manual-landmark bound and a perfect Dice of 1 measures this limit.
+Landmarks hidden under labels, such as the tail tip, are placed by estimate, both by annotators and by the network.
+
+This work locates regions; it does not measure them.
+Measuring plumage darkness inside the regions will have to deal with lighting, exposure and the RAW-to-JPEG conversion, ideally by calibrating against a reflectance standard~\cite{troscianko2015}, and with darkness caused by age, sex, feather wear and preservation rather than soot.
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We built the landmark-based pipeline of our proposal for museum House Sparrow photographs: a heatmap network with a pretrained ResNet34 encoder detects six ventral landmarks, a Procrustes fit aligns each specimen to a reference, and a region selected once on the reference is transferred to every specimen.
+Evaluating the landmarks and the transferred belly region separately, with manual landmarks as an upper bound, shows how much of the remaining error comes from detection and how much from the alignment itself.
+\TODO{one sentence with the headline result: landmark error and transfer Dice.}
+
+Several extensions follow.
+More landmarks, or a piecewise transform between them, would let the region follow non-rigid differences between skins; HRNet~\cite{sun2019hrnet} could sharpen the landmarks.
+The next stage of the project measures plumage darkness inside the transferred regions, ideally from the RAW files with a reflectance standard; with collection year and locality transcribed from the labels, those measurements can be related to historical air-quality records to test whether plumage is a usable proxy for past pollution, as DuBay and Fuldner~\cite{dubay2017} found for the US Manufacturing Belt.
+
+\paragraph{Member contributions.}
+The work was divided equally between the two authors.
+\textbf{Rutuja Dudhagundi} prepared the data and the evaluation: cropping and specimen grouping, the belly masks used as ground truth, half of the landmark annotations, the evaluation of landmarks and transferred regions across splits, the qualitative figures, and the Introduction, Related Work on specimen records and colour measurement, Dataset, Evaluation Metrics, region-transfer results, Limitations and Conclusion.
+\textbf{Shaik Faizaanullah} built the model and the experiments: the CVAT landmark project, half of the landmark annotations, training of the heatmap and regression detectors, the alignment and region transfer, the baselines and ablation, the landmark tables and training curves, and the Related Work on landmarks, Method, Experimental Setup, landmark results and Future Work.
+Both authors annotated a shared set to agree on the landmark definitions and to measure their agreement, and wrote the abstract and edited the report together.
+\TODO{adjust to who actually did what.}

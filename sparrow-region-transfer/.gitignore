@@ -1,0 +1,19 @@
+# photos and large outputs: do not commit
+data/JPEG/
+data/masks*/
+*.jpg
+!annotations/kp_legend.jpg
+*.zip
+*.pt
+runs/*
+!runs/crops.csv
+__pycache__/
+.ipynb_checkpoints/
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/*.blg
+report/*.synctex.gz

@@ -1,0 +1,29 @@
+\section{Introduction}
+\label{sec:intro}
+
+Air pollution is a major environmental concern in urban areas, particularly because of the particulate matter produced by industry, transport and combustion.
+Black carbon, the light-absorbing soot emitted when coal, oil and wood are burned, is both a health hazard and a contributor to climate change, but direct measurements of it are rare before the 1950s.
+Our understanding of how pollution changed during the early industrial era therefore rests on emission inventories with large uncertainties and on scattered local records.
+
+Museum bird specimens offer an unexpected alternative.
+Airborne particles settle on the feathers of a living bird, and when the bird is collected and prepared, that deposit is preserved together with the date and place of collection.
+DuBay and Fuldner~\cite{dubay2017} photographed more than 1,300 specimens collected between 1880 and 2015 in the US Manufacturing Belt and showed that the reflectance of their plumage tracks regional black carbon, peaking in the first decade of the twentieth century and following coal consumption thereafter.
+Natural history collections around the world hold many more specimens, and Prof.\ Shane DuBay has assembled roughly 10,000 RAW photographs of them.
+
+Any later measurement from these photographs first needs the same body region to be located on every specimen.
+In practice the region is selected by hand, which is slow, hard to reproduce, and becomes the bottleneck once the collection reaches thousands of images.
+The region also has to be placed consistently: if it lands on the flank on one bird and the breast on the next, any comparison between birds is compromised.
+
+\paragraph{Problem statement.}
+Given photographs of museum House Sparrow specimens in ventral (belly-up) view and a region of interest selected once on one reference specimen, we want to find the corresponding region on every other specimen, so that the same anatomical area is selected on every bird regardless of its size, position, orientation and preparation.
+We solve the correspondence with anatomical landmarks, the approach set out in our proposal: detect a fixed set of keypoints on each specimen, align each specimen to the reference by the transform between their landmark sets, and carry the region across with that transform.
+The belly, the region DuBay and Fuldner measured, serves as the main example and as the test case, because we can draw it by hand on the test specimens and check whether the transferred region lands on it.
+Measuring plumage darkness inside the regions is the next stage of the wider project and is not part of this work.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A three-stage pipeline (crop, detect landmarks, align and transfer) that replaces manual region selection: any region drawn once on a reference specimen is transferred to all others (\cref{sec:method}).
+\item A landmark detector for ventral-view specimens, a heatmap network with an ImageNet-pretrained ResNet34 encoder, compared with direct coordinate regression and with the agreement between two human annotators (\cref{sec:kp}).
+\item An evaluation that follows errors from the landmarks to the transferred region, including an upper bound obtained with manual landmarks (\cref{sec:metrics}).
+\end{itemize}
+Measuring darkness in the transferred regions and relating it to historical pollution are the later stages of the wider project; we treat them as the motivation for building a reliable region-selection step.

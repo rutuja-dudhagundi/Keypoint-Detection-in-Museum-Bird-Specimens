@@ -1,0 +1,11 @@
+\begin{abstract}
+Museum bird specimens preserve the soot that settled on their feathers during life, which makes their plumage a potential record of historical air pollution.
+Studying that record requires examining the same body region on thousands of photographed specimens, and selecting that region by hand is slow and hard to reproduce.
+We automate the selection with anatomical landmarks: a region of interest is drawn once on a reference specimen and transferred to every other photograph.
+For 471 photographs of museum House Sparrows (\emph{Passer domesticus}), each specimen is cropped with classical image processing, and a heatmap network with an ImageNet-pretrained ResNet34 encoder detects six landmarks (bill tip, breast, both wing bends, vent and tail tip).
+A similarity transform estimated by Procrustes alignment then maps the selected region from the reference onto each specimen.
+We evaluate the landmarks against manual annotations and the transferred region against belly regions drawn by hand on unseen specimens.
+On \res{} held-out specimens the detector places landmarks within \res{}\% of body length on average, and the transferred belly region overlaps the manual one with a Dice score of \res{}, compared with \res{} for a training-free ellipse baseline.
+Measuring plumage darkness inside the transferred regions is the next stage of the wider project and outside the scope of this work.
+\TODO{update the numbers once the experiments are done.}
+\end{abstract}

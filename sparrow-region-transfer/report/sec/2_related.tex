@@ -1,0 +1,25 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Specimens as environmental records.}
+DuBay and Fuldner~\cite{dubay2017} introduced bird specimens as a record of atmospheric black carbon.
+They photographed specimens of species with pale undersides together with a reflectance standard and related the measured plumage reflectance to collection year and coal consumption.
+Our work addresses the region-selection step of that workflow and keeps its measurement on calibrated or at least unaltered pixels.
+
+\paragraph{Measuring colour from photographs.}
+Stevens \etal~\cite{stevens2007} showed how consumer cameras can be used to quantify animal colouration provided that their non-linear response is accounted for, and Troscianko and Stevens~\cite{troscianko2015} released the MICA toolbox, which linearises RAW images against grey standards before luminance and colour are extracted from user-drawn regions.
+These tools address calibration but leave region selection to the user.
+
+\paragraph{Automated analysis of specimen images.}
+He \etal~\cite{he2023pose} used pose estimation to place points on natural history specimens and measured colour around those points, with values highly correlated with human measurements; this is the closest work to ours and supports the landmark route we take.
+He \etal~\cite{he2022uv} instead segmented plumage from background, labels and strings in more than 24,000 bird specimen photographs with deep networks.
+Segmentation finds one predefined class, whereas landmarks give a correspondence between specimens that can carry any region a user selects.
+
+\paragraph{Landmark detection and alignment.}
+DeepLabCut~\cite{mathis2018deeplabcut} brought markerless pose estimation to animal research by fine-tuning an ImageNet-pretrained ResNet with an upsampling head that predicts one heatmap per body part from a few hundred labelled frames; SimpleBaselines~\cite{xiao2018simple} showed that this design is competitive for human pose, and HRNet~\cite{sun2019hrnet} keeps high-resolution features throughout for more precise localisation.
+Regressing coordinates directly from global features~\cite{toshev2014deeppose} is simpler but generally less accurate than heatmaps.
+Procrustes superimposition~\cite{rohlf1990} aligns landmark sets by the similarity transform that minimises their squared distances and is the standard alignment in geometric morphometrics.
+
+\paragraph{Segmentation networks.}
+U-Net~\cite{ronneberger2015unet} and related encoder-decoders segment objects at the pixel level from few labels, and we use the same encoder-decoder as the backbone of our heatmap network; the Segment Anything Model~\cite{kirillov2023sam,ravi2024sam2} segments objects from prompts without task-specific training.
+In our midterm we segmented the belly directly with a U-Net; we keep that model only as a comparison, because it can find the belly but cannot transfer an arbitrary region selected by a user.

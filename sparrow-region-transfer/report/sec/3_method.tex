@@ -1,0 +1,111 @@
+\section{Method}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.05cm, text width=2.05cm, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lab/.style={font=\scriptsize\itshape, align=center}]
+\node[box=gray!8] (in) {Original\\photograph};
+\node[box=blue!6, right=0.75cm of in] (crop) {\textbf{Module 1}\\Crop the\\specimen};
+\node[box=orange!12, right=0.75cm of crop] (kp) {\textbf{Module 2}\\Landmark heatmaps\\(ResNet34)};
+\node[box=orange!12, right=0.75cm of kp] (reg) {\textbf{Module 3}\\Procrustes fit\\to reference};
+\node[box=orange!12, right=0.75cm of reg] (roi) {Transfer the\\selected region};
+
+\draw[arr] (in) -- (crop);
+\draw[arr] (crop) -- (kp);
+\draw[arr] (kp) -- node[above, lab]{6 points} (reg);
+\draw[arr] (reg) -- node[above, lab]{$T$} (roi);
+
+\node[box=gray!8, above=0.35cm of reg, text width=3.4cm, minimum height=0.8cm] (ref) {Reference specimen:\\region selected \emph{once} + its landmarks};
+\draw[arr, dashed] (ref) -- (reg);
+\draw[arr, dashed] (in.south) -- ++(0,-0.45) -| node[pos=0.25, below, lab]{region returned in original image coordinates} (roi.south);
+\end{tikzpicture}
+\caption{Overview. Module~1 crops the specimen, Module~2 detects six landmarks, and Module~3 aligns them to the landmarks of a reference specimen on which a region was selected once and carries that region across to the specimen, in the original image coordinates.}
+\label{fig:pipeline}
+\end{figure*}
+
+The pipeline has three modules (\cref{fig:pipeline}).
+Its core is the landmark detector: the landmarks define the correspondence between specimens, and every region the user selects is transferred through them.
+This is the design of our proposal, adapted to the ventral view of the photographs.
+
+\paragraph{From the midterm to the final method.}
+Our midterm replaced the landmarks with a network that segments the belly directly.
+That network can only find the one region it was trained on, whereas the goal of the project is to select \emph{any} region once and find it on every specimen, so we returned to landmarks and keep direct segmentation only as a comparison (\cref{sec:baselines}).
+We did change the landmark set: the proposal's points (bill tip, crown, nape, wing bend, tail tip, foot) suit a dorsal view, but the specimens are photographed belly-up, so we chose six points that are visible in that view and that bracket the ventral plumage (\cref{tab:landmarks}).
+
+\subsection{Module 1: image preparation}
+\label{sec:crop}
+The photographs ($7952\times5304$ pixels) show a single specimen on a light, slightly vignetted background, usually with one to three museum labels tied to the legs.
+We downscale each image to 1024 pixels on its longer side and estimate the background with a large grey-level closing ($101\times101$ pixels), which removes anything darker and smaller than the kernel, that is, the bird.
+Pixels more than 12\% darker than this background are foreground; after morphological opening and closing, the connected component with the largest summed darkness is taken as the specimen.
+Cream and white labels are only slightly darker than the background and their handwriting is thin, so they rarely win, which was the main failure of a plain Otsu~\cite{otsu1979} threshold in our first attempt.
+The bounding box of the specimen, enlarged by a 15\% margin, gives the crop box $(x_0, y_0, x_1, y_1)$ in original coordinates.
+The crop is deliberately broad: its purpose is to remove empty background so that the segmentation network sees the bird at a useful resolution, not to delineate the bird.
+All boxes were reviewed on contact sheets: 470 of the 473 were correct, one very pale specimen needed a manual box, and two photographs turned out to be empty frames and were excluded.
+
+\subsection{Module 2: landmark detection}
+\label{sec:kp}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Landmark & Definition (specimen belly-up, bill to the left) \\
+\midrule
+bill tip & tip of the bill \\
+breast & midline point where the throat patch ends \\
+wing top & bend of the wing on the upper side of the image \\
+wing bottom & bend of the wing on the lower side of the image \\
+vent & the vent, on the midline \\
+tail tip & tip of the longest tail feather \\
+\bottomrule
+\end{tabular}
+\caption{The six landmarks. Breast, the two wing bends and vent bracket the ventral plumage; bill tip and tail tip fix the body axis and its length.}
+\label{tab:landmarks}
+\end{table}
+
+\paragraph{Landmarks.}
+\Cref{tab:landmarks} lists the six landmarks.
+The wing bends are named by their side in the image rather than the bird's left and right, which avoids ambiguity because all photographs share one orientation.
+The distance from bill tip to tail tip, the body length $\ell$, normalises all landmark errors.
+
+\paragraph{Network.}
+The crop is resized so that its longer side is 512 pixels and zero-padded to $512\times512$, storing the scale $s$ and the offsets needed to map points back to the original photograph.
+Following DeepLabCut~\cite{mathis2018deeplabcut} and SimpleBaselines~\cite{xiao2018simple}, an ImageNet-pretrained ResNet34~\cite{he2016resnet} encoder is followed by an upsampling decoder with skip connections (the U-Net decoder of~\cite{ronneberger2015unet}, with 256, 128, 64, 32 and 16 channels), which outputs one map per landmark.
+The maps are average-pooled to a $128\times128$ grid (stride 4), and a spatial softmax turns each into a probability distribution $p_k$ over the grid positions.
+The model has about 24 million parameters and is implemented with \texttt{segmentation\_models\_pytorch}~\cite{iakubovskii2019smp}.
+
+\paragraph{Training objective.}
+The target for landmark $k$ at grid position $\mathbf{c}_k$ is a normalised Gaussian $q_k(\mathbf{u}) \propto \exp(-\lVert\mathbf{u}-\mathbf{c}_k\rVert^2 / 2\sigma^2)$ with $\sigma=2$ grid cells (8 pixels at 512), and the loss is the cross-entropy between target and prediction,
+\begin{equation}
+\mathcal{L} = -\frac{1}{K}\sum_{k=1}^{K}\sum_{\mathbf{u}} q_k(\mathbf{u})\,\log p_k(\mathbf{u}), \label{eq:kploss}
+\end{equation}
+with $K=6$.
+Unlike a mean squared error on raw heatmaps, this loss does not reward predicting all-zero maps, which helps with about 60 training images.
+Training uses rotations up to $\pm20^\circ$, scaling by $0.85$--$1.15$, translations up to 5\% and brightness, contrast and gamma changes; the points are transformed together with the image.
+
+\paragraph{Decoding.}
+Each landmark is placed at the peak of $p_k$, refined to sub-pixel precision by the probability-weighted mean of a $5\times5$ window around it, and mapped back to the original photograph.
+The probability mass in that window is kept as the landmark's confidence.
+
+\subsection{Module 3: alignment and region transfer}
+\label{sec:transfer}
+Let $\mathbf{r}_1,\dots,\mathbf{r}_K$ be the landmarks of the reference specimen and $\mathbf{x}_1,\dots,\mathbf{x}_K$ those detected on a target specimen.
+As in the proposal, we estimate the similarity transform $T(\mathbf{r}) = sR\mathbf{r} + \mathbf{t}$ (rotation $R$, scale $s$, translation $\mathbf{t}$) that best maps the reference landmarks onto the target ones,
+\begin{equation}
+(s, R, \mathbf{t}) = \arg\min \sum_{k=1}^{K} \lVert sR\mathbf{r}_k + \mathbf{t} - \mathbf{x}_k\rVert^2, \label{eq:procrustes}
+\end{equation}
+which is the Procrustes fit~\cite{rohlf1990}, solved robustly with OpenCV's \texttt{estimateAffinePartial2D} (least median of squares).
+A region selected once on the reference, as a mask or a polygon, is mapped onto the target by applying $T$ to its outline.
+A full affine fit (six degrees of freedom) is evaluated as an ablation.
+The output for every photograph is the transferred region as a mask in original image coordinates, ready for any later measurement; measuring plumage darkness inside it is the next stage of the wider project.
+
+\paragraph{Reference specimen.}
+The user may choose the reference and draw any region on it.
+For the belly experiments we choose it automatically among the training photographs that have both manual landmarks and a manual belly mask: the reference is the photograph whose belly, transferred with the manual landmarks, best matches the other training masks (highest mean Dice).
+The test specimens play no part in this choice.
+

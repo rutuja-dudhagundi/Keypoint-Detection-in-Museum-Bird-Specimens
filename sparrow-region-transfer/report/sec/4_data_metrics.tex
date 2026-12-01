@@ -1,0 +1,57 @@
+\section{Dataset and Evaluation}
+\label{sec:data_eval}
+
+\subsection{Dataset and annotation}
+\label{sec:data}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig/samples.png}
+\caption{Example photographs from the dataset. Specimens lie belly-up on a light background with museum tags tied to the legs; tags often overlap the tail and vent, and posture, size and plumage darkness vary between specimens.}
+\label{fig:samples}
+\end{figure}
+
+The images were provided by Prof.\ Shane DuBay from a collection of approximately 10,000 RAW photographs of museum bird specimens from several institutions.
+This project uses 473 photographs of House Sparrow specimens from the Natural History Museum at Tring, converted from RAW to JPEG at $7952\times5304$ pixels; two are empty frames, leaving 471.
+The specimens are photographed belly-up with the bill to the left on a light background (\cref{fig:samples}); museum labels, strings and feet appear near or on the bird, and the photographs vary in specimen size, posture, feather condition and apparent darkness.
+A few specimens are twisted or prepared on their side so that little of the belly is visible.
+
+\paragraph{Specimen identity.}
+File names carry only a running image number, but most specimens were photographed twice in a row with the label turned over.
+We match ORB features~\cite{rublee2011orb} between consecutive photographs and fit a similarity transform with RANSAC; the number of inliers is bimodal (below 90 for different specimens, above 100 for the same specimen), and visual checks of every borderline pair confirmed the cut-off.
+This groups the 471 photographs into 274 specimens: 187 photographed twice, 5 three times and 82 once.
+The repeat photographs are what we use to measure repeatability.
+
+\paragraph{Annotation.}
+We selected 48 specimens (94 photographs) stratified over five bins of belly darkness and including the two darkest and two lightest specimens, keeping both photographs of each selected specimen.
+Two kinds of labels were drawn in CVAT on the original photographs.
+\emph{Landmarks:} both authors placed the six landmarks on disjoint halves of the set with matched darkness, and each also annotated the same 10 shared photographs, which measure inter-annotator agreement.
+\emph{Belly masks:} polygons of the belly (ventral contour feathers from the lower breast to the vent, between the folded wings; dark feathers always included; labels, string and bare skin excluded), drawn on \res[53] photographs.
+The masks are not used to train the landmark detector; they are the ground truth that tests whether a transferred region lands on the belly.
+To speed up annotation, both kinds of label started from drafts made by a training-free heuristic (bird silhouette from the background ratio, body axis by PCA, points and outline at fixed fractions of the body length), which annotators moved or redrew; drafts are never used as ground truth.
+\TODO{confirm the counts; report the landmark agreement from \texttt{runs/kp\_agreement.json}.}
+
+\paragraph{Data splits.}
+All photographs of one specimen are kept in the same partition so that the test set contains only unseen birds.
+Specimens are grouped into darkness bins and by whether they have belly masks, and each group is split 70:15:15 into training, validation and test specimens, so that every test set contains specimens on which the transferred region can be scored.
+We repeat this with 3 random seeds and report the mean and standard deviation over seeds.
+
+\subsection{Evaluation metrics}
+\label{sec:metrics}
+We evaluate the two outputs of the pipeline: the landmarks and the transferred region.
+All metrics are computed on held-out test specimens in original image coordinates.
+
+\paragraph{Landmark accuracy.}
+For landmark $k$ on a test photograph with manual position $\mathbf{x}_k$, predicted position $\hat{\mathbf{x}}_k$ and body length $\ell$, the normalised error is $e_k = 100\,\lVert\hat{\mathbf{x}}_k-\mathbf{x}_k\rVert/\ell$, in percent of body length.
+We report its mean over landmarks and photographs, its mean per landmark, and the percentage of correct keypoints PCK@$\alpha$, the share of landmarks with $e_k \le \alpha$ for $\alpha = 5\%$ and $10\%$.
+The same error between the two annotators on the shared photographs gives the human reference.
+
+\paragraph{Region transfer.}
+Let $P$ be the belly region transferred from the reference and $G$ the manual belly mask of the test photograph.
+We report the Dice coefficient and the Intersection over Union,
+\begin{equation}
+\mathrm{Dice} = \frac{2\,|P\cap G|}{|P| + |G|}, \qquad \mathrm{IoU} = \frac{|P\cap G|}{|P\cup G|}. \label{eq:metrics}
+\end{equation}
+
+\paragraph{Reading the two together.}
+Comparing the region transferred with detected landmarks against the one transferred with the manual landmarks of the same photograph separates the two sources of error: the first gap is due to landmark detection, the remaining gap to a perfect overlap is due to the alignment itself, since a similarity transform cannot follow every difference in how skins were prepared.

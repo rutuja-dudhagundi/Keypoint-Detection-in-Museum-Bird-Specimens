@@ -1,0 +1,81 @@
+\section{Results}
+\label{sec:results}
+
+\TODO{All red values and placeholders come from \texttt{colab\_keypoints.ipynb}: table rows from \texttt{runs/report\_assets/tables.tex}, other numbers from \texttt{numbers.txt}, figures from the same folder. Rewrite each discussion sentence to match the numbers.}
+
+\subsection{Landmark detection}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+Detector & Error (\% $\ell$) $\downarrow$ & PCK@5 $\uparrow$ & PCK@10 $\uparrow$ \\
+\midrule
+ResNet34 regression (baseline) & \res{} & \res{} & \res{} \\
+ResNet34 heatmaps (ours) & \res{} & \res{} & \res{} \\
+\midrule
+Second annotator & \res{} & -- & -- \\
+\bottomrule
+\end{tabular}}
+\caption{Landmark accuracy on held-out specimens, mean over 3 splits. Error is the mean distance to the manual landmark in percent of body length $\ell$; PCK@$\alpha$ is the percentage of landmarks within $\alpha$\% of $\ell$. The last row compares the two annotators on their shared photographs.}
+\label{tab:kp}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox[c][3.4cm][c]{0.93\linewidth}{\centering\color{red}\small Insert \texttt{report\_assets/landmark\_errors.pdf}}}
+\caption{Error per landmark for the two detectors, with the disagreement between the two annotators as a reference.}
+\label{fig:kperr}
+\end{figure}
+
+\Cref{tab:kp} and \cref{fig:kperr} summarise landmark accuracy.
+\TODO{Compare heatmaps with regression and with the second annotator; say which landmarks are hardest and why (e.g.\ the tail tip under labels, the breast on birds without a throat patch).}
+
+\subsection{Region transfer}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcc}
+\toprule
+Region from & Dice $\uparrow$ & IoU $\uparrow$ \\
+\midrule
+PCA ellipse (training-free) & \res{} & \res{} \\
+Regression landmarks, similarity & \res{} & \res{} \\
+Heatmap landmarks, affine & \res{} & \res{} \\
+Heatmap landmarks, similarity (ours) & \res{} & \res{} \\
+\midrule
+Manual landmarks, similarity (bound) & \res{} & \res{} \\
+Direct belly segmentation (midterm) & \res{} & \res{} \\
+\bottomrule
+\end{tabular}}
+\caption{Belly region transferred from the reference specimen, compared with manual belly masks on held-out specimens (mean $\pm$ standard deviation over 3 splits). The last two rows are references, not competitors: manual landmarks bound what alignment can reach, and direct segmentation needs a trained model for every region.}
+\label{tab:transfer}
+\end{table}
+
+\Cref{tab:transfer} shows how well the transferred region matches the belly drawn by hand.
+\TODO{Discuss: how far ours is above the ellipse and the regression landmarks; how close it is to the manual-landmark bound (the remaining gap is detection error, the bound's own gap to 1 is the limit of a similarity transform on non-rigid skins); similarity vs affine.}
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox[c][4.0cm][c]{0.93\linewidth}{\centering\color{red}\small Insert \texttt{report\_assets/qualitative.jpg}}}
+\caption{Transferred belly (red) and manual belly (green) on test specimens, with the detected landmarks (blue): the three best and three worst transfers of one split. \TODO{describe the failures.}}
+\label{fig:qual}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\fbox{\parbox[c][4.6cm][c]{0.96\linewidth}{\centering\color{red}\small Insert \texttt{report\_assets/demo\_sheet.jpg}: a region selected once on the reference (first panel) and transferred to the test specimens}}
+\caption{The goal of the project in one figure: a region selected once on the reference specimen (first panel, red) is transferred to unseen specimens through the detected landmarks (blue dots). \TODO{say which region was selected.}}
+\label{fig:demo}
+\end{figure*}
+
+\Cref{fig:demo} shows the intended use: an arbitrary region selected on one specimen appears at the same anatomical place on the others.
+\Cref{fig:qual} shows where the transfer works and where it fails. \TODO{one or two sentences.}
+
+\subsection{Transfer to the full working set}
+The final detector placed landmarks on all 471 photographs, and the reference specimen's belly was transferred to every one of them in \res{} minutes on the GPU, producing one region per photograph for the next, measurement stage of the project.
+\TODO{mention how many regions looked wrong on a quick visual check of the overlays, if you have time to look.}

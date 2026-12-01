@@ -1,0 +1,21 @@
+\section{Experimental Setup}
+\label{sec:experiments}
+
+\paragraph{Implementation.}
+The pipeline is implemented in Python with PyTorch, OpenCV~\cite{bradski2000opencv}, Albumentations~\cite{buslaev2020albumentations} and \texttt{segmentation\_models\_pytorch}~\cite{iakubovskii2019smp}, and was run on \res{} \TODO{GPU, e.g.\ an NVIDIA T4 on Google Colab}.
+Crops are cached at 640 pixels on their longer side before augmentation and letterboxing.
+
+\paragraph{Training.}
+Both landmark detectors are trained with Adam at a learning rate of $3\times10^{-4}$, halved when the validation error stalls for 8 epochs, with a batch size of 8 for at most 120 epochs and early stopping after 25 epochs without improvement; the checkpoint with the lowest mean validation landmark error is kept.
+These settings were fixed in advance.
+
+\paragraph{Baselines and upper bound.}
+\label{sec:baselines}
+\emph{Coordinate regression}, the third detector of our proposal, uses the same ImageNet ResNet34 with global pooling and a linear layer that regresses the twelve normalised coordinates, trained with an L1 loss; it isolates the benefit of heatmaps.
+\emph{PCA ellipse}, the training-free baseline of our proposal, fits the principal axes of the specimen silhouette and places an ellipse at a fixed position and size relative to them, with its three parameters chosen to maximise Dice on the training masks.
+\emph{Manual landmarks} transfer the region with the annotated instead of the detected landmarks; this is the best the alignment can do with perfect landmarks and separates detection errors from the limits of a similarity transform.
+For reference we also report the \emph{direct belly segmentation} network of our midterm (a U-Net trained on the belly masks), which needs a mask for every region of interest but has no alignment step.
+\TODO{drop the segmentation row if the optional notebook cell was skipped.}
+
+\paragraph{Ablation.}
+We compare the similarity transform of \cref{eq:procrustes} with a full affine transform, which can also shear and scale the two axes differently but has more parameters to estimate from six points.

@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>2802463</id>
+      <name>rutuja keypoints</name>
+      <size>53</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-12-01 03:01:03.354748+00:00</created>
+      <updated>2026-12-01 03:18:16.933965+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>52</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>4778119</id>
+          <start>0</start>
+          <stop>52</stop>
+          <url>https://app.cvat.ai/api/tasks/2802463/dataset/export/api/jobs/4782719</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>rutuja8</username>
+        <email>rutujadudhagundi14@gmail.com</email>
+      </owner>
+      <assignee></assignee>
+      <labels>
+        <label>
+          <name>bill_tip</name>
+          <color>#8b32e5</color>
+          <type>points</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>breast</name>
+          <color>#8c2f92</color>
+          <type>points</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>wing_top</name>
+          <color>#25f7a6</color>
+          <type>points</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>wing_bottom</name>
+          <color>#6687bc</color>
+          <type>points</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>vent</name>
+          <color>#3f08e9</color>
+          <type>points</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>tail_tip</name>
+          <color>#ceba8c</color>
+          <type>points</type>
+          <attributes>
+          </attributes>
+        </label>
+      </labels>
+    </task>
+    <dumped>2026-12-01 03:19:20.563465+00:00</dumped>
+  </meta>
+  <image id="0" name="Tring_HOSP , 2023.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3465.50,2725.80" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3732.50,3034.50" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5263.00,2375.00" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3495.90,2377.60" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4333.80,2661.14" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2547.70,2731.30" z_order="0">
+    </points>
+  </image>
+  <image id="1" name="Tring_HOSP , 2024.jpg" width="7952" height="5304">
+    <points label="vent" source="manual" occluded="0" points="4395.72,2616.91" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2547.50,2663.50" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3461.80,2674.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3478.50,2329.20" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3712.50,2984.40" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5265.50,2344.60" z_order="0">
+    </points>
+  </image>
+  <image id="2" name="Tring_HOSP , 2025.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="3691.90,2328.10" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3664.20,2966.90" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4491.20,2632.40" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3573.10,2656.10" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2820.50,2603.00" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5200.65,2616.91" z_order="0">
+    </points>
+  </image>
+  <image id="3" name="Tring_HOSP , 2026.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3596.40,2967.60" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4343.00,2614.40" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5029.00,2602.80" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2707.40,2660.30" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3443.10,2671.60" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3564.80,2343.90" z_order="0">
+    </points>
+  </image>
+  <image id="4" name="Tring_HOSP , 2028.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3830.30,3045.60" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2727.50,2563.10" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3653.60,2682.80" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3708.10,2348.00" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4770.60,2631.90" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5542.50,2438.00" z_order="0">
+    </points>
+  </image>
+  <image id="5" name="Tring_HOSP , 2029.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3815.90,3049.40" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4725.20,2662.10" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5496.80,2461.70" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3672.40,2345.00" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3608.70,2684.70" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2685.40,2554.40" z_order="0">
+    </points>
+  </image>
+  <image id="6" name="Tring_HOSP , 2059.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3678.50,3008.30" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4749.50,2714.50" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5595.90,2686.30" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2637.40,2440.10" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3551.60,2656.80" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3727.70,2323.10" z_order="0">
+    </points>
+  </image>
+  <image id="7" name="Tring_HOSP , 2060.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3660.60,3001.80" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4753.00,2703.50" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5590.60,2770.70" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2638.60,2451.40" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3554.00,2661.50" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3731.30,2331.40" z_order="0">
+    </points>
+  </image>
+  <image id="8" name="Tring_HOSP , 2076.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2720.40,2631.60" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3700.20,2694.20" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3773.70,2317.20" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3848.60,3033.60" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5764.20,2600.40" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4793.76,2634.60" z_order="0">
+    </points>
+  </image>
+  <image id="9" name="Tring_HOSP , 2077.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5756.10,2603.60" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3747.60,2361.60" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3694.10,2724.70" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4669.93,2687.68" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2713.40,2690.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3935.70,3049.70" z_order="0">
+    </points>
+  </image>
+  <image id="10" name="Tring_HOSP , 2088.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5777.10,2627.90" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3864.00,3101.80" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3755.60,2285.70" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3673.80,2639.20" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2703.00,2673.00" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4678.77,2634.60" z_order="0">
+    </points>
+  </image>
+  <image id="11" name="Tring_HOSP ,1995.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2699.30,2669.80" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3604.80,2665.80" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3778.70,2336.10" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3738.90,2999.50" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4748.90,2654.00" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5619.80,2762.50" z_order="0">
+    </points>
+  </image>
+  <image id="12" name="Tring_HOSP ,1996.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3593.50,2668.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3742.20,2344.70" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3752.90,3001.80" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4728.80,2678.70" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5541.10,2828.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2696.20,2657.40" z_order="0">
+    </points>
+  </image>
+  <image id="13" name="Tring_HOSP ,1997.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2554.00,2731.10" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3456.30,2673.20" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3569.60,2334.50" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3651.80,2992.70" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4565.40,2623.00" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5297.95,2572.69" z_order="0">
+    </points>
+  </image>
+  <image id="14" name="Tring_HOSP ,1998.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2799.90,2581.00" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="5125.00,2687.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="4023.50,2979.20" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3964.20,2289.90" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3837.70,2627.90" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5775.60,2696.52" z_order="0">
+    </points>
+  </image>
+  <image id="15" name="Tring_HOSP ,2001.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5700.10,2459.50" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2658.90,2647.30" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3632.50,2611.90" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3785.10,2164.10" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3816.80,3044.80" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4838.50,2527.90" z_order="0">
+    </points>
+  </image>
+  <image id="16" name="Tring_HOSP 1962.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3833.90,3050.70" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3872.70,2282.90" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3687.50,2669.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2783.40,2645.30" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5859.80,2697.00" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4856.30,2656.00" z_order="0">
+    </points>
+  </image>
+  <image id="17" name="Tring_HOSP 1963.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5859.80,2697.00" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3842.40,3054.60" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2783.40,2649.60" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3727.90,2671.30" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3877.30,2279.00" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4947.50,2582.50" z_order="0">
+    </points>
+  </image>
+  <image id="18" name="Tring_HOSP1863.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3974.40,2885.90" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="4001.80,2418.80" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3892.80,2659.30" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="3210.44,2758.44" z_order="0">
+    </points>
+    <points label="bill_tip" source="manual" occluded="0" points="4484.17,2661.14" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="3325.43,2723.06" z_order="0">
+    </points>
+  </image>
+  <image id="19" name="Tring_HOSP1895.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="3815.80,2276.90" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5669.45,2563.84" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3773.10,3070.10" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4871.20,2629.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2679.30,2620.10" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3655.90,2677.60" z_order="0">
+    </points>
+  </image>
+  <image id="20" name="Tring_HOSP1896.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5777.70,2701.10" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4872.10,2613.40" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3822.90,3064.30" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3762.50,2274.70" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2675.30,2622.10" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3656.20,2675.50" z_order="0">
+    </points>
+  </image>
+  <image id="21" name="Tring_HOSP1903.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2720.10,2657.40" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3583.70,2668.90" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3731.70,2241.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3648.10,3102.00" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4727.80,2710.40" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5548.80,2754.20" z_order="0">
+    </points>
+  </image>
+  <image id="22" name="Tring_HOSP1908.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2594.20,2589.80" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5493.50,2833.50" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4688.00,2662.70" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3628.90,3042.90" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3725.30,2358.10" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3529.90,2695.20" z_order="0">
+    </points>
+  </image>
+  <image id="23" name="Tring_HOSP1909.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5493.50,2828.80" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4688.80,2625.70" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3635.50,3045.20" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3705.30,2353.80" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3529.10,2694.10" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2590.50,2592.40" z_order="0">
+    </points>
+  </image>
+  <image id="24" name="Tring_HOSP1914.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3644.10,3026.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2562.50,2623.30" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3478.70,2686.70" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3556.50,2350.30" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4642.20,2669.70" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5342.17,2581.53" z_order="0">
+    </points>
+  </image>
+  <image id="25" name="Tring_HOSP1915.jpg" width="7952" height="5304">
+    <points label="vent" source="file" occluded="0" points="4623.00,2571.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2561.90,2699.30" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3474.70,2691.00" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3566.60,2349.50" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5324.48,2466.54" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3645.40,3016.10" z_order="0">
+    </points>
+  </image>
+  <image id="26" name="Tring_HOSP1932.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="3861.40,3042.00" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3751.20,2648.10" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4625.70,2581.53" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2852.60,2516.80" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5667.30,2595.60" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3816.30,2252.40" z_order="0">
+    </points>
+  </image>
+  <image id="27" name="Tring_HOSP1933.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="3579.20,2267.10" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4472.80,2573.40" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5207.90,2454.20" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3442.30,2663.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2583.10,2541.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3622.00,3029.60" z_order="0">
+    </points>
+  </image>
+  <image id="28" name="Tring_HOSP1934.jpg" width="7952" height="5304">
+    <points label="vent" source="file" occluded="0" points="4497.10,2659.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3546.00,2988.00" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3671.00,2252.50" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3446.20,2597.80" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2623.00,2303.60" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5165.27,2705.37" z_order="0">
+    </points>
+  </image>
+  <image id="29" name="Tring_HOSP2126.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3497.90,2665.30" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2673.60,2674.60" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3610.30,2303.20" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3670.20,2997.10" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4514.40,2652.40" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5235.60,2457.30" z_order="0">
+    </points>
+  </image>
+  <image id="30" name="Tring_HOSP2149.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5378.20,2549.20" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2683.90,2672.90" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3538.10,2680.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3635.50,2355.10" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3712.80,3004.60" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4589.40,2665.40" z_order="0">
+    </points>
+  </image>
+  <image id="31" name="Tring_HOSP2150.jpg" width="7952" height="5304">
+    <points label="vent" source="file" occluded="0" points="4670.30,2590.00" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3719.70,2329.60" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3571.30,2670.70" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2684.70,2718.50" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5467.30,2582.80" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3774.00,2991.40" z_order="0">
+    </points>
+  </image>
+  <image id="32" name="Tring_HOSP2153.jpg" width="7952" height="5304">
+    <points label="vent" source="manual" occluded="0" points="4475.33,2661.14" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3471.10,2696.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3672.30,2326.70" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3618.30,3088.60" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2583.20,2707.90" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5324.48,2749.59" z_order="0">
+    </points>
+  </image>
+  <image id="33" name="Tring_HOSP2154.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="3866.20,2258.70" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3806.00,3056.90" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4756.70,2667.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2779.80,2640.60" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5466.01,2669.98" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3662.30,2649.80" z_order="0">
+    </points>
+  </image>
+  <image id="34" name="Tring_HOSP2159.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3638.90,2616.80" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2676.80,2683.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3802.90,2229.70" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3830.50,2979.50" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4824.50,2529.50" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5675.00,2529.50" z_order="0">
+    </points>
+  </image>
+  <image id="35" name="Tring_HOSP2160.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2677.80,2727.40" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3634.40,2622.00" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3777.60,2230.70" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5666.60,2454.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3836.50,2978.50" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4817.10,2492.70" z_order="0">
+    </points>
+  </image>
+  <image id="36" name="Tring_HOSP2203.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="3582.80,2325.40" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5395.40,2434.00" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4622.50,2481.20" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3733.00,2989.90" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3527.60,2661.10" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2619.40,2650.50" z_order="0">
+    </points>
+  </image>
+  <image id="37" name="Tring_HOSP2204.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5395.40,2435.10" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2619.40,2648.00" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3526.60,2663.00" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3585.90,2319.50" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3729.70,2987.20" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4631.10,2584.10" z_order="0">
+    </points>
+  </image>
+  <image id="38" name="Tring_HOSP2205.jpg" width="7952" height="5304">
+    <points label="vent" source="manual" occluded="0" points="4767.23,2661.14" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2722.30,2627.00" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3841.10,2646.70" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3896.70,2301.20" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="4101.90,2991.70" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5466.01,2705.37" z_order="0">
+    </points>
+  </image>
+  <image id="39" name="Tring_HOSP2206.jpg" width="7952" height="5304">
+    <points label="wing_bottom" source="file" occluded="0" points="4099.80,2990.30" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3889.60,2280.30" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3849.20,2648.90" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2725.10,2668.80" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4705.31,2625.76" z_order="0">
+    </points>
+    <points label="tail_tip" source="manual" occluded="0" points="5448.32,2590.38" z_order="0">
+    </points>
+  </image>
+  <image id="40" name="Tring_HOSP2245.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3453.30,2676.80" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3597.50,2327.60" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3579.60,2997.80" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4606.40,2569.20" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5422.20,2541.20" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2542.90,2620.90" z_order="0">
+    </points>
+  </image>
+  <image id="41" name="Tring_HOSP2246.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3452.70,2664.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3615.40,2313.40" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3586.70,2994.40" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4605.30,2551.60" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5422.20,2538.30" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2542.90,2614.00" z_order="0">
+    </points>
+  </image>
+  <image id="42" name="Tring_HOSP2255.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2706.10,2623.30" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3800.10,2246.50" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4696.46,2563.84" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3806.90,3026.60" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5696.40,2702.80" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3623.00,2631.00" z_order="0">
+    </points>
+  </image>
+  <image id="43" name="Tring_HOSP2285.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2756.50,2679.40" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4973.70,2650.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3951.90,3048.30" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3934.10,2296.00" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3747.20,2685.80" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5833.10,2649.80" z_order="0">
+    </points>
+  </image>
+  <image id="44" name="Tring_HOSP2286.jpg" width="7952" height="5304">
+    <points label="vent" source="file" occluded="0" points="4983.20,2580.40" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2774.80,2738.00" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3761.90,2683.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3875.80,2289.80" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3959.50,3039.40" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5841.90,2532.20" z_order="0">
+    </points>
+  </image>
+  <image id="45" name="Tring_HOSP2287.jpg" width="7952" height="5304">
+    <points label="tail_tip" source="file" occluded="0" points="5828.10,2659.20" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2761.40,2664.20" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3748.50,2677.30" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3836.30,2291.20" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3889.70,3056.80" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4970.80,2622.10" z_order="0">
+    </points>
+  </image>
+  <image id="46" name="Tring_HOSP2296.jpg" width="7952" height="5304">
+    <points label="vent" source="manual" occluded="0" points="4457.64,2581.53" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2737.50,2668.40" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3614.20,2646.40" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3731.60,2300.50" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3829.10,2978.70" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5467.70,2632.30" z_order="0">
+    </points>
+  </image>
+  <image id="47" name="Tring_HOSP2297.jpg" width="7952" height="5304">
+    <points label="bill_tip" source="file" occluded="0" points="2741.90,2669.40" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3613.10,2646.10" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3741.80,2298.70" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3817.80,2978.70" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5452.90,2580.50" z_order="0">
+    </points>
+    <points label="vent" source="manual" occluded="0" points="4466.48,2608.07" z_order="0">
+    </points>
+  </image>
+  <image id="48" name="Tring_HOSP2306.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3654.80,2693.90" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5595.30,2501.50" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4778.50,2577.90" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3780.30,3064.30" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="3759.60,2280.00" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2746.80,2777.90" z_order="0">
+    </points>
+  </image>
+  <image id="49" name="Tring_HOSP2307.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="3789.30,2282.90" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3799.10,3066.10" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2745.50,2786.80" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5595.50,2518.40" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3653.00,2700.20" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4775.20,2582.30" z_order="0">
+    </points>
+  </image>
+  <image id="50" name="Tring_HOSP2312.jpg" width="7952" height="5304">
+    <points label="breast" source="file" occluded="0" points="3886.60,2662.50" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2971.30,2660.70" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5972.10,2644.10" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="5077.90,2646.20" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="4034.60,2989.50" z_order="0">
+    </points>
+    <points label="wing_top" source="file" occluded="0" points="4057.00,2323.70" z_order="0">
+    </points>
+  </image>
+  <image id="51" name="Tring_HOSP2313.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="4027.20,2277.50" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3947.20,2612.90" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="3028.20,2638.00" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="6027.10,2531.20" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="5143.30,2536.30" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="4099.30,2933.30" z_order="0">
+    </points>
+  </image>
+  <image id="52" name="Tring_HOSP2314.jpg" width="7952" height="5304">
+    <points label="wing_top" source="file" occluded="0" points="3855.20,2313.60" z_order="0">
+    </points>
+    <points label="wing_bottom" source="file" occluded="0" points="3833.50,3026.80" z_order="0">
+    </points>
+    <points label="bill_tip" source="file" occluded="0" points="2785.30,2650.80" z_order="0">
+    </points>
+    <points label="vent" source="file" occluded="0" points="4867.10,2662.80" z_order="0">
+    </points>
+    <points label="tail_tip" source="file" occluded="0" points="5732.90,2621.90" z_order="0">
+    </points>
+    <points label="breast" source="file" occluded="0" points="3689.70,2663.40" z_order="0">
+    </points>
+  </image>
+</annotations>
